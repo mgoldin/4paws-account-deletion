@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>4Paws Account Deletion</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        h1 {
+            color: #333;
+            border-bottom: 2px solid #ff6b6b;
+            padding-bottom: 10px;
+        }
+        
+        .email-form {
+            margin: 30px 0;
+        }
+        
+        input[type="email"] {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        
+        button {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        button:hover {
+            background: #ff5252;
+        }
+        
+        .note {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+        
+        .contact {
+            margin-top: 30px;
+            font-size: 14px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <h1>4Paws Account Deletion Request</h1>
+    
+    <p>To delete your account and all associated data from 4Paws app, please enter your email address below.</p>
+    
+    <div class="note">
+        <strong>⚠️ This action is permanent</strong><br>
+        All your data will be deleted and cannot be recovered.
+    </div>
+    
+    <div class="email-form">
+        <form id="deleteForm">
+            <label for="email"><strong>Your account email:</strong></label><br>
+            <input type="email" id="email" 
+                   placeholder="example@gmail.com" 
+                   required>
+            <br><br>
+            
+            <button type="submit">
+                Submit Deletion Request
+            </button>
+        </form>
+    </div>
+    
+    <div class="contact">
+        <p><strong>Need help?</strong> Contact support: <a href="mailto:support@4pawsapp.com">laboklin.mobile@gmail.com</a></p>
+        <p style="font-size: 12px; margin-top: 10px;">Processing time: up to 7 business days</p>
+    </div>
+    
+    <script>
+        document.getElementById('deleteForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value;
+            
+            if (!email.includes('@')) {
+                alert('Please enter a valid email address');
+                return;
+            }
+            
+            // Показываем сообщение (в реальности здесь будет отправка на сервер)
+            alert('Deletion request received for: ' + email + '\n\nWe will process your request within 7 days.');
+            
+            // Очищаем форму
+            document.getElementById('email').value = '';
+        });
+    </script>
+</body>
+</html>
